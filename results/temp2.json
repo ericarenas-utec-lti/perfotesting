@@ -1,0 +1,6 @@
+1760837190486,56,1. Auth Login,Non HTTP response code: java.net.SocketException,E-commerce User Journey 1-1,false,2632,0,1,1,http://localhost:8081/api/v1/auth/login,0,0,45
+1760837190598,7,1. Auth Login,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,E-commerce User Journey 1-1,false,2631,0,1,1,http://localhost:8081/api/v1/auth/login,0,0,7
+1760837191879,3,1. Auth Login,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,E-commerce User Journey 1-2,false,2631,0,1,1,http://localhost:8081/api/v1/auth/login,0,0,3
+1760837191898,3,1. Auth Login,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,E-commerce User Journey 1-2,false,2631,0,1,1,http://localhost:8081/api/v1/auth/login,0,0,3
+1760837193543,4,1. Auth Login,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,E-commerce User Journey 1-3,false,2631,0,1,1,http://localhost:8081/api/v1/auth/login,0,0,4
+1760837193564,3,1. Auth Login,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,E-commerce User Journey 1-3,false,2631,0,1,1,http://localhost:8081/api/v1/auth/login,0,0,3

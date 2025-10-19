@@ -1,0 +1,6 @@
+﻿{
+  "auth": {
+    "token": "mock-token-123",
+    "user_id": "user-123"
+  }
+}

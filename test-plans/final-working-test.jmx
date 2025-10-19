@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+>> <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+>>   <hashTree>
+>>     <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="ShopTech Fixed Test" enabled="true">
+>>       <stringProp name="TestPlan.comments">Fixed test with explicit URLs</stringProp>
+>>     </TestPlan>
+>>     <hashTree>
+>>       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="E-commerce User Journey" enabled="true">
+>>         <stringProp name="ThreadGroup.num_threads">3</stringProp>
+>>         <stringProp name="ThreadGroup.ramp_time">5</stringProp>
+>>         <elementProp name="ThreadGroup.main_controller" elementType="LoopController">
+>>           <boolProp name="LoopController.continue_forever">false</boolProp>
+>>           <intProp name="LoopController.loops">2</intProp>
+>>         </elementProp>
+>>       </ThreadGroup>
+>>       <hashTree>
+>>         <!-- CSV DATA CONFIG -->
+>>         <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="User Data" enabled="true">
+>>           <stringProp name="delimiter">,</stringProp>
+>>           <stringProp name="fileEncoding">UTF-8</stringProp>
+>>           <stringProp name="filename">data/users.csv</stringProp>
+>>           <boolProp name="ignoreFirstLine">true</boolProp>
+>>           <boolProp name="quotedData">false</boolProp>
+>>           <boolProp name="recycle">true</boolProp>
+>>           <stringProp name="shareMode">shareMode.all</stringProp>
+>>           <boolProp name="stopThread">false</boolProp>
+>>           <stringProp name="variableNames">username,password,email,userType,region</stringProp>
+>>         </CSVDataSet>
+>>         <hashTree/>
+>>
+>>         <!-- GLOBAL HEADERS -->
+>>         <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Global Headers" enabled="true">
+>>           <collectionProp name="HeaderManager.headers">
+>>             <elementProp name="" elementType="Header">
+>>               <stringProp name="Header.name">Content-Type</stringProp>
+>>               <stringProp name="Header.value">application/json</stringProp>
+>>             </elementProp>
+>>             <elementProp name="" elementType="Header">
+>>               <stringProp name="Header.name">X-Correlation-ID</stringProp>
+>>               <stringProp name="Header.value">${__UUID()}</stringProp>
+>>             </elementProp>
+>>           </collectionProp>
+>>         </HeaderManager>
+>>         <hashTree/>
+>>
+>>         <!-- AUTHENTICATION REQUEST -->
+>>         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="1. Auth Login" enabled="true">
+>>           <stringProp name="HTTPSampler.domain">localhost</stringProp>
+>>           <stringProp name="HTTPSampler.port">8081</stringProp>
+>>           <stringProp name="HTTPSampler.protocol">http</stringProp>
+>>           <stringProp name="HTTPSampler.path">/api/v1/auth/login</stringProp>
+>>           <stringProp name="HTTPSampler.method">POST</stringProp>
+>>           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+>>           <stringProp name="HTTPSampler.value">{&quot;username&quot;:&quot;${username}&quot;,&quot;password&quot;:&quot;${password}&quot;}</stringProp>     
+>>         </HTTPSamplerProxy>
+>>         <hashTree>
+>>           <!-- JSON EXTRACTOR PARA TOKEN -->
+>>           <ResultCollector guiclass="JSONPostProcessorGui" testclass="ResultCollector" testname="JSON Extractor - Token" enabled="true">
+>>             <boolProp name="ResultCollector.error_logging">false</boolProp>
+>>             <objProp>
+>>               <name>saveConfig</name>
+>>               <value class="SampleSaveConfiguration">
+>>                 <time>true</time>
+>>                 <latency>true</latency>
+>>                 <timestamp>true</timestamp>
+>>                 <success>true</success>
+>>                 <label>true</label>
+>>                 <code>true</code>
+>>                 <message>false</message>
+>>                 <threadName>true</threadName>
+>>                 <dataType>false</dataType>
+>>                 <encoding>false</encoding>
+>>                 <assertions>false</assertions>
+>>                 <subresults>false</subresults>
+>>                 <responseData>false</responseData>
+>>                 <samplerData>false</samplerData>
+>>                 <xml>false</xml>
+>>                 <fieldNames>false</fieldNames>
+>>                 <responseHeaders>false</responseHeaders>
+>>                 <requestHeaders>false</requestHeaders>
+>>                 <responseDataOnError>false</responseDataOnError>
+>>                 <saveAssertionResultsFailureMessage>false</saveAssertionResultsFailureMessage>
+>>                 <assertionsResultsToSave>0</assertionsResultsToSave>
+>>                 <bytes>true</bytes>
+>>                 <sentBytes>true</sentBytes>
+>>                 <url>true</url>
+>>                 <threadCounts>true</threadCounts>
+>>                 <idleTime>true</idleTime>
+>>                 <connectTime>true</connectTime>
+>>               </value>
+>>             </objProp>
+>>             <stringProp name="filename">results/temp.json</stringProp>
+>>             <stringProp name="variableNames">authToken</stringProp>
+>>             <stringProp name="jsonPathExpr">$.token</stringProp>
+>>             <stringProp name="matchNumbers">0</stringProp>
+>>           </ResultCollector>
+>>           <hashTree/>
+>>
+>>           <!-- JSON EXTRACTOR PARA USER ID -->
+>>           <ResultCollector guiclass="JSONPostProcessorGui" testclass="ResultCollector" testname="JSON Extractor - User ID" enabled="true">
+>>             <boolProp name="ResultCollector.error_logging">false</boolProp>
+>>             <objProp>
+>>               <name>saveConfig</name>
+>>               <value class="SampleSaveConfiguration">
+>>                 <time>true</time>
+>>                 <latency>true</latency>
+>>                 <timestamp>true</timestamp>
+>>                 <success>true</success>
+>>                 <label>true</label>
+>>                 <code>true</code>
+>>                 <message>false</message>
+>>                 <threadName>true</threadName>
+>>                 <dataType>false</dataType>
+>>                 <encoding>false</encoding>
+>>                 <assertions>false</assertions>
+>>                 <subresults>false</subresults>
+>>                 <responseData>false</responseData>
+>>                 <samplerData>false</samplerData>
+>>                 <xml>false</xml>
+>>                 <fieldNames>false</fieldNames>
+>>                 <responseHeaders>false</responseHeaders>
+>>                 <requestHeaders>false</requestHeaders>
+>>                 <responseDataOnError>false</responseDataOnError>
+>>                 <saveAssertionResultsFailureMessage>false</saveAssertionResultsFailureMessage>
+>>                 <assertionsResultsToSave>0</assertionsResultsToSave>
+>>                 <bytes>true</bytes>
+>>                 <sentBytes>true</sentBytes>
+>>                 <url>true</url>
+>>                 <threadCounts>true</threadCounts>
+>>                 <idleTime>true</idleTime>
+>>                 <connectTime>true</connectTime>
+>>               </value>
+>>             </objProp>
+>>             <stringProp name="filename">results/temp2.json</stringProp>
+>>             <stringProp name="variableNames">userId</stringProp>
+>>             <stringProp name="jsonPathExpr">$.user_id</stringProp>
+>>             <stringProp name="matchNumbers">0</stringProp>
+>>           </ResultCollector>
+>>           <hashTree/>
+>>         </hashTree>
+>>
+>>         <!-- USER PROFILE REQUEST -->
+>>         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="2. User Profile" enabled="true">
+>>           <stringProp name="HTTPSampler.domain">localhost</stringProp>
+>>           <stringProp name="HTTPSampler.port">8081</stringProp>
+>>           <stringProp name="HTTPSampler.protocol">http</stringProp>
+>>           <stringProp name="HTTPSampler.path">/api/v1/users/test-user-001/profile</stringProp>
+>>           <stringProp name="HTTPSampler.method">GET</stringProp>
+>>         </HTTPSamplerProxy>
+>>         <hashTree>
+>>           <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Auth Header" enabled="true">
+>>             <collectionProp name="HeaderManager.headers">
+>>               <elementProp name="" elementType="Header">
+>>                 <stringProp name="Header.name">Authorization</stringProp>
+>>                 <stringProp name="Header.value">Bearer mock-jwt-token-12345</stringProp>
+>>               </elementProp>
+>>             </collectionProp>
+>>           </HeaderManager>
+>>           <hashTree/>
+>>         </hashTree>
+>>
+>>         <!-- PRODUCT BROWSING -->
+>>         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="3. Browse Products" enabled="true">
+>>           <stringProp name="HTTPSampler.domain">localhost</stringProp>
+>>           <stringProp name="HTTPSampler.port">8081</stringProp>
+>>           <stringProp name="HTTPSampler.protocol">http</stringProp>
+>>           <stringProp name="HTTPSampler.path">/api/v1/products</stringProp>
+>>           <stringProp name="HTTPSampler.method">GET</stringProp>
+>>         </HTTPSamplerProxy>
+>>         <hashTree/>
+>>
+>>         <!-- RESULTS COLLECTION -->
+>>         <ResultCollector guiclass="TableVisualizer" testclass="ResultCollector" testname="Summary Report" enabled="true">
+>>           <boolProp name="ResultCollector.error_logging">false</boolProp>
+>>           <objProp>
+>>             <name>saveConfig</name>
+>>             <value class="SampleSaveConfiguration">
+>>               <time>true</time>
+>>               <latency>true</latency>
+>>               <timestamp>true</timestamp>
+>>               <success>true</success>
+>>               <label>true</label>
+>>               <code>true</code>
+>>               <message>false</message>
+>>               <threadName>true</threadName>
+>>               <dataType>false</dataType>
+>>               <encoding>false</encoding>
+>>               <assertions>false</assertions>
+>>               <subresults>false</subresults>
+>>               <responseData>false</responseData>
+>>               <samplerData>false</samplerData>
+>>               <xml>false</xml>
+>>               <fieldNames>false</fieldNames>
+>>               <responseHeaders>false</responseHeaders>
+>>               <requestHeaders>false</requestHeaders>
+>>               <responseDataOnError>false</responseDataOnError>
+>>               <saveAssertionResultsFailureMessage>false</saveAssertionResultsFailureMessage>
+>>               <assertionsResultsToSave>0</assertionsResultsToSave>
+>>               <bytes>true</bytes>
+>>               <sentBytes>true</sentBytes>
+>>               <url>true</url>
+>>               <threadCounts>true</threadCounts>
+>>               <idleTime>true</idleTime>
+>>               <connectTime>true</connectTime>
+>>             </value>
+>>           </objProp>
+>>           <stringProp name="filename">results/fixed-results.jtl</stringProp>
+>>         </ResultCollector>
+>>         <hashTree/>
+>>       </hashTree>
+>>     </hashTree>
+>>   </hashTree>
+>> </jmeterTestPlan>

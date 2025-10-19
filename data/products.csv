@@ -1,0 +1,9 @@
+product_id,name,category,price
+prod_001,Smartphone XYZ,Electronics,599.99
+prod_002,Laptop ABC,Electronics,1299.99
+prod_003,T-Shirt Basic,Clothing,19.99
+prod_004,Book "Performance Testing",Books,29.99
+prod_005,Headphones Pro,Electronics,199.99
+prod_006,Desk Lamp,Home,45.99
+prod_007,Water Bottle,Sports,15.99
+prod_008,Backpack,Travel,89.99

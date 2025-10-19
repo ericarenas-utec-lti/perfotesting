@@ -1,0 +1,9 @@
+username,password,email,userType,region
+john_doe,password123,john@test.com,standard,US
+maria_garcia,pass123,maria@test.com,premium,EU
+admin_user,admin123,admin@test.com,admin,APAC
+test_user1,test123,test1@test.com,standard,US
+test_user2,test123,test2@test.com,premium,EU
+test_user3,test123,test3@test.com,standard,US
+test_user4,test123,test4@test.com,standard,EU
+test_user5,test123,test5@test.com,premium,APAC
